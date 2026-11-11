@@ -19,6 +19,8 @@ Dzikino is a web application for synchronised film screenings between registered
 - Use pnpm for dependency management and explain any new dependency.
 - Preserve the frontend and backend module boundaries. When shared contracts are introduced, keep them independent of both apps.
 - Validate external input at system boundaries.
+- Use Vitest for unit and integration tests and Playwright for browser end-to-end tests.
+- Use test-driven development for new behaviour and bug fixes across the frontend, backend, and shared contracts. Write an automated test for the expected behaviour, confirm it fails for the expected reason, make it pass, then refactor with the tests passing. Choose the simplest test level that exercises the behaviour. For checks that need manual verification, record the acceptance check and its result.
 - Keep changes within the task's scope. Use the glossary's terminology in code and docs.
 
 ## Workflow
