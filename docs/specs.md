@@ -6,7 +6,7 @@ See the [domain glossary](glossary.md) for definitions of the terms used here.
 
 Dzikino lets registered users organise private film screenings with friends. A host creates a screening, selects a video source, invites participants, and watches it together with synchronised playback and a screening-specific text chat. Participants can use different subtitle tracks. An unfinished screening can be resumed on another day; the host explicitly marks it completed.
 
-The initial release is deliberately limited to a single uploaded, browser-compatible video per screening. The data model and playback contracts should allow playlists and interchangeable media providers later without requiring those features now. Uploaded media remains the MVP source; direct HTTP video may be used first as a development proof of concept. External sources should preferably deliver video directly to participants without server-side storage or relay.
+The initial release is deliberately limited to a single uploaded, browser-compatible video per screening. The data model and playback contracts should allow playlists and interchangeable media providers later without requiring those features now. Uploaded media remains the MVP source; A development HTTP video fixture may be used to establish and validate the playback foundation before uploaded media is integrated. External sources should preferably deliver video directly to participants without server-side storage or relay.
 
 ## 2. Product boundaries
 
@@ -112,10 +112,6 @@ This is a starting point, not a final SQL schema.
 Potential later additions: separate invitations/tokens, per-user subtitle preferences, screening activity log, multiple live-session records, audio track metadata, upload jobs and media expiration fields.
 
 Even with one file in the MVP, use `screening_items` and refer to `current_item_id` in playback state. Enforce one item at the application level initially. Do not use a temporary file as the permanent identity of a film or screening item.
-
-Use PostgreSQL `JSONB` for provider-specific configuration, validated with provider-owned schemas (e.g. Zod). Keep common fields relational. Provider keys are extensible strings rather than a database enum requiring a migration for each integration. Version provider configuration when its structure changes. Store credentials separately from source configuration and never expose them in playback responses.
-
-`media_sources.media_asset_id` is only populated for uploaded sources. Retain source and item records after physical file deletion; mark availability accordingly. The MVP does not require a populated external catalogue or a separate audio-track table. A source shared by multiple screenings must not be physically deleted while still required by another screening.
 
 ## 8. Backend and frontend extension contracts
 
