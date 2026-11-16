@@ -6,9 +6,12 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
+      host: '127.0.0.1',
       port: 5173,
       strictPort: true,
-      proxy: { '/api': `http://localhost:${env.PORT || 3000}` },
+      proxy: {
+        '/api': { target: `http://127.0.0.1:${process.env.PORT || env.PORT || 3000}`, ws: true },
+      },
     },
   };
 });

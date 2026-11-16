@@ -7,3 +7,22 @@ body {
 main { max-width: 48rem; margin: 15vh auto; padding: 2rem; }
 h1 { font-size: 3rem; margin-bottom: 0.5rem; }
 p { color: #b7bdc9; line-height: 1.6; }
+
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.playback-controls,
+.playback-controls form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.playback-controls form { margin: 0; }
+.playback-controls input { width: 5rem; margin-inline-start: 0.5rem; }

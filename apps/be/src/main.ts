@@ -9,7 +9,7 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
   app.useStaticAssets(fileURLToPath(new URL('../../fe/dist/', import.meta.url)));
   app.enableShutdownHooks();
-  await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
+  await app.listen(Number(process.env.PORT ?? 3000), '127.0.0.1');
 }
 
 void bootstrap();

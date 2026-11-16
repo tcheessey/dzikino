@@ -6,7 +6,7 @@ See the [domain glossary](glossary.md) for definitions of the terms used here.
 
 Dzikino lets registered users organise private film screenings with friends. A host creates a screening, selects a video source, invites participants, and watches it together with synchronised playback and a screening-specific text chat. Participants can use different subtitle tracks. An unfinished screening can be resumed on another day; the host explicitly marks it completed.
 
-The initial release is deliberately limited to a single uploaded, browser-compatible video per screening. The data model and playback contracts should allow playlists and interchangeable media providers later without requiring those features now. Uploaded media remains the MVP source; A development HTTP video fixture may be used to establish and validate the playback foundation before uploaded media is integrated. External sources should preferably deliver video directly to participants without server-side storage or relay.
+The initial release is deliberately limited to a single uploaded, browser-compatible video per screening. The data model and playback contracts should allow playlists and interchangeable media providers later without requiring those features now. Uploaded media remains the MVP source. The playback foundation uses an HTTP video fixture in a predefined screening before uploaded media is integrated. External sources should preferably deliver video directly to participants without server-side storage or relay.
 
 ## 2. Product boundaries
 

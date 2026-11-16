@@ -11,9 +11,8 @@ Dzikino is a web application for synchronised film screenings between registered
 ## Project context
 
 - [README.md](README.md) covers local setup and development commands.
-- [docs/specs.md](docs/specs.md) defines product requirements and boundaries.
+- [docs/specs.md](docs/specs.md) defines product requirements, boundaries, architectural decisions and module responsibilities.
 - [docs/glossary.md](docs/glossary.md) defines shared domain terminology.
-- [docs/architecture.md](docs/architecture.md) defines architectural decisions and module responsibilities.
 - [docs/roadmap.md](docs/roadmap.md) defines milestone scope and delivery order.
 
 Read the relevant sections before planning a change. Inspect the existing implementation and repository conventions rather than assuming a project structure.
@@ -32,6 +31,8 @@ Flag contradictions between requirements, architecture and implementation before
 - Reuse existing components and services where appropriate. Do not introduce parallel implementations of existing functionality.
 - Follow existing naming, organisation and styling conventions. Establish consistent conventions where none exist.
 - Remove obsolete code introduced or superseded by the current change.
+- Build milestones into the normal application. Prefer temporarily simplified data and dependencies over milestone-specific modules, entry points, feature flags or application modes. Do not introduce infrastructure to manage incomplete functionality unless explicitly required.
+- Prefer the simplest idiomatic implementation that satisfies current requirements and established architectural boundaries. Future extensibility does not justify speculative abstractions. If verification requires disproportionate infrastructure, report the limitation before expanding the scope.
 
 ## Incremental development
 

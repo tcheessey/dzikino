@@ -12,7 +12,7 @@ Establish the reusable playback and synchronisation subsystem.
 
 Two independent browser sessions synchronise a test video using the application's shared playback contracts, backend playback module, frontend playback adapter and synchronisation controller.
 
-Validate synchronisation accuracy and browser behaviour. Use temporary development configuration in place of authentication, persistent screenings and media resolution.
+Validate synchronisation accuracy and browser behaviour. The application uses a predefined screening, an in-memory timeline and a fixture playback descriptor. It listens on localhost while authentication is pending.
 
 ## M2 — Authentication
 

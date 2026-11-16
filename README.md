@@ -2,7 +2,7 @@
 
 Dzikino is a web app for private, synchronised film screenings with friends.
 
-The current scaffold runs a React frontend and a NestJS API. The frontend displays the result of the API health check.
+Open Dzikino to watch the predefined screening with synchronised playback across browser sessions.
 
 - [Product specification](docs/specs.md)
 - [Domain glossary](docs/glossary.md)
@@ -17,26 +17,35 @@ pnpm install
 pnpm dev
 ```
 
-Open [the frontend](http://localhost:5173) and look for **API: Connected**. The Vite dev server proxies `/api` to NestJS. You can also check [the API health endpoint](http://localhost:3000/api/health) directly.
+Open [Dzikino](http://127.0.0.1:5173) in two independent browser sessions. Play, pause or seek in either session. If the browser blocks autoplay when you join a playing screening, select **Enable playback**.
+
+M1 uses a predefined screening, a 30-second test video and an in-memory timeline. The frontend and API listen on localhost while authentication is pending. Vite proxies HTTP and WebSocket requests under `/api` to NestJS. The [API health endpoint](http://127.0.0.1:3000/api/health) is available directly.
+
+## Verification
+
+The API uses `ws` for WebSocket upgrades on NestJS’s HTTP server and `@types/ws` for its TypeScript declarations. Vitest covers application behaviour and Playwright exercises native playback in browsers.
 
 ```sh
 pnpm typecheck
-pnpm build
+pnpm test
+pnpm exec playwright install --with-deps chromium firefox
+pnpm test:e2e
 ```
 
-## Single-service deployment
+Playwright builds the app and runs Chrome for Testing and Firefox against NestJS on one localhost origin. See the [M1 playback results](docs/plan/001-playback.md#results) for the measurement method and results.
 
-On Render, use the repository root as the service root. Build both apps with
-`pnpm install --frozen-lockfile --prod=false && pnpm build` using the pinned
-Node.js and pnpm versions. Set the start command to
-`node apps/be/dist/main.js` and the health check path to `/api/health`.
+## Run the built app
 
-NestJS serves the built React app at `/` and the API under `/api` on the same
-origin. Open the service URL and look for **API: Connected**.
+```sh
+pnpm build
+pnpm --filter @dzikino/api start
+```
+
+NestJS serves [Dzikino](http://127.0.0.1:3000) at `/` and the API under `/api` on the same origin. The built app also binds to localhost until authentication is implemented.
 
 ## Local PostgreSQL
 
-Docker with Compose is needed only for the local PostgreSQL service. The UI and health endpoint run without it.
+Docker with Compose is needed only for the local PostgreSQL service. The screening and health endpoint run without it.
 
 ```sh
 test -f .env || cp .env.example .env
